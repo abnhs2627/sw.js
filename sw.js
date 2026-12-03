@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sf2-attendance-v1';
+const CACHE_NAME = 'sf2-attendance-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -24,7 +24,6 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // Do not cache Google Apps Script API calls in Service Worker (handled by localStorage)
   if (event.request.url.includes('script.google.com')) {
     return;
   }
